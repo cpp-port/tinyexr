@@ -8,11 +8,30 @@
 
 /* Begin PBXBuildFile section */
 		9A4CC7082F23609600D9A73A /* tinyexr.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9A4CC7052F23606400D9A73A /* tinyexr.cpp */; };
+		9A4CC72F2F23644600D9A73A /* libzip.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 9A4CC72D2F2363CF00D9A73A /* libzip.dylib */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9A4CC7292F2363CF00D9A73A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9A4CC7262F2363CF00D9A73A /* zip.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = 9A809D262A5FF45900FCA9FD;
+			remoteInfo = zip;
+		};
+		9A4CC72C2F2363CF00D9A73A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9A4CC7262F2363CF00D9A73A /* zip.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 9A809D272A5FF45900FCA9FD;
+			remoteInfo = zip;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		9A4CC6F52F235FE800D9A73A /* libtinyexr.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = libtinyexr.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
 		9A4CC7052F23606400D9A73A /* tinyexr.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = tinyexr.cpp; sourceTree = "<group>"; };
+		9A4CC7262F2363CF00D9A73A /* zip.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = zip.xcodeproj; path = /Volumes/hstorage/Users/camilo/SceneFoundry/main/port/base/zip/zip.xcodeproj; sourceTree = "<absolute>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -20,6 +39,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9A4CC72F2F23644600D9A73A /* libzip.dylib in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -29,7 +49,9 @@
 		9A4CC6EC2F235FE800D9A73A = {
 			isa = PBXGroup;
 			children = (
+				9A4CC7262F2363CF00D9A73A /* zip.xcodeproj */,
 				9A4CC7042F23604E00D9A73A /* tinyexr */,
+				9A4CC72E2F23644600D9A73A /* Frameworks */,
 				9A4CC6F62F235FE800D9A73A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -48,6 +70,21 @@
 				9A4CC7052F23606400D9A73A /* tinyexr.cpp */,
 			);
 			name = tinyexr;
+			sourceTree = "<group>";
+		};
+		9A4CC7272F2363CF00D9A73A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9A4CC72D2F2363CF00D9A73A /* libzip.dylib */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9A4CC72E2F23644600D9A73A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -74,6 +111,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				9A4CC72A2F2363CF00D9A73A /* PBXTargetDependency */,
 			);
 			name = tinyexr;
 			packageProductDependencies = (
@@ -108,12 +146,28 @@
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 9A4CC6F62F235FE800D9A73A /* Products */;
 			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = 9A4CC7272F2363CF00D9A73A /* Products */;
+					ProjectRef = 9A4CC7262F2363CF00D9A73A /* zip.xcodeproj */;
+				},
+			);
 			projectRoot = "";
 			targets = (
 				9A4CC6F42F235FE800D9A73A /* tinyexr */,
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXReferenceProxy section */
+		9A4CC72D2F2363CF00D9A73A /* libzip.dylib */ = {
+			isa = PBXReferenceProxy;
+			fileType = "compiled.mach-o.dylib";
+			path = libzip.dylib;
+			remoteRef = 9A4CC72C2F2363CF00D9A73A /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXReferenceProxy section */
 
 /* Begin PBXSourcesBuildPhase section */
 		9A4CC6F22F235FE800D9A73A /* Sources */ = {
@@ -125,6 +179,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9A4CC72A2F2363CF00D9A73A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = zip;
+			targetProxy = 9A4CC7292F2363CF00D9A73A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		9A4CC6F72F235FE800D9A73A /* Debug */ = {

@@ -664,7 +664,7 @@ extern int LoadEXRFromMemory(float **out_rgba, int *width, int *height,
 #endif
 
 #if defined(TINYEXR_USE_MINIZ) && (TINYEXR_USE_MINIZ==1)
-#include "../basisu_miniz.h"
+#include "zip/miniz.h"
 #else
 //  Issue #46. Please include your own zlib-compatible API header before
 //  including `tinyexr.h`
@@ -1367,11 +1367,11 @@ static bool CompressZip(unsigned char *dst,
   // Compress the data using miniz
   //
 
-  buminiz::mz_ulong outSize = buminiz::mz_compressBound(src_size);
-  int ret = buminiz::mz_compress(
+  mz_ulong outSize = mz_compressBound(src_size);
+  int ret = mz_compress(
       dst, &outSize, static_cast<const unsigned char *>(&tmpBuf.at(0)),
       src_size);
-  if (ret != buminiz::MZ_OK) {
+  if (ret != MZ_OK) {
     return false;
   }
 
@@ -1431,8 +1431,8 @@ static bool DecompressZip(unsigned char *dst,
 
 #if defined(TINYEXR_USE_MINIZ) && (TINYEXR_USE_MINIZ==1)
   int ret =
-      buminiz::mz_uncompress(&tmpBuf.at(0), uncompressed_size, src, src_size);
-  if (buminiz::MZ_OK != ret) {
+      mz_uncompress(&tmpBuf.at(0), uncompressed_size, src, src_size);
+  if (MZ_OK != ret) {
     return false;
   }
 #elif TINYEXR_USE_STB_ZLIB
@@ -7133,7 +7133,7 @@ static bool EncodePixelData(/* out */ std::vector<unsigned char>& out_data,
   } else if ((compression_type == TINYEXR_COMPRESSIONTYPE_ZIPS) ||
     (compression_type == TINYEXR_COMPRESSIONTYPE_ZIP)) {
 #if defined(TINYEXR_USE_MINIZ) && (TINYEXR_USE_MINIZ==1)
-    std::vector<unsigned char> block(buminiz::mz_compressBound(
+    std::vector<unsigned char> block(mz_compressBound(
       static_cast<unsigned long>(buf.size())));
 #elif TINYEXR_USE_STB_ZLIB
     // there is no compressBound() function, so we use a value that
