@@ -31,7 +31,7 @@
 /* Begin PBXFileReference section */
 		9A4CC6F52F235FE800D9A73A /* libtinyexr.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = libtinyexr.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
 		9A4CC7052F23606400D9A73A /* tinyexr.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = tinyexr.cpp; sourceTree = "<group>"; };
-		9A4CC7262F2363CF00D9A73A /* zip.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = zip.xcodeproj; path = /Volumes/hstorage/Users/camilo/SceneFoundry/main/port/base/zip/zip.xcodeproj; sourceTree = "<absolute>"; };
+		9A4CC7262F2363CF00D9A73A /* zip.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = zip.xcodeproj; path = ../../base/zip/zip.xcodeproj; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
